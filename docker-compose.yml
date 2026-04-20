@@ -1,0 +1,19 @@
+version: "3.7"
+services:
+  combinacion:
+    image: nginx:latest
+    container_name: combinacion
+    expose:
+      - "80"
+    volumes:
+      - ./:/usr/share/nginx/html:ro
+      - ./nginx:/etc/nginx/conf.d
+    environment:
+      - VIRTUAL_HOST=combinacion.ninotienda.com,www.combinacion.ninotienda.com
+      - LETSENCRYPT_HOST=combinacion.ninotienda.com,www.combinacion.ninotienda.com
+    networks:
+      - ecommerebackend_default
+      # aqui la pongo a la misma red para que se pueda comunicar correctamente
+networks:
+  ecommerebackend_default:
+    external: true

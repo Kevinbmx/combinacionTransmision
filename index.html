@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>calculadora de transmicion</title>
+    <style>
+        table, th, td {
+            border: 1px solid black;
+            border-collapse: collapse;
+            padding: 8px;
+        }
+    </style>
+</head>
+
+<body>
+    <h2>Formulario de Datos de Bicicleta</h2>
+
+    <!-- Formulario de Entrada -->
+    <form id="formulario">
+        <label for="platoActual">Plato Actual:</label>
+        <input type="number" id="platoActual" required><br><br>
+
+        <label for="cogActual">Cog Actual:</label>
+        <input type="number" id="cogActual" required><br><br>
+
+        <select id="ruedaSelect">
+            <!-- Opciones serán generadas por JavaScript -->
+        </select><br><br>
+
+        <label for="subir">Subir (true o false):</label>
+        <input type="checkbox" id="subir"><br><br>
+
+        <label for="numeroDiente">Número de Dientes:</label>
+        <input type="number" id="numeroDiente" step="0.1" required><br><br>
+
+        <button type="button" onclick="calcular()">Calcular</button>
+    </form>
+
+    <h3>Resultado:</h3>
+    <span id="equivale"></span>
+    <span id="numDientePensado"></span>
+    <span id="equivale"></span>
+    <h3>Combinaciones por plato</h3>
+    <table id="combinacionPorPlato">
+        <thead>
+            <tr>
+                <th>Como 16</th>
+                <th>aumenta</th>
+                <th>Plato</th>
+                <th>Cog o chicharra</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- Filas serán generadas por JavaScript -->
+        </tbody>
+    </table>
+
+    <h3>Combinaciones por llanta</h3>
+    <table id="combinacionPorLlanta">
+        <thead>
+            <tr>
+                <th>Como 16</th>
+                <th>aumenta</th>
+                <th>maraca</th>
+                <th>modelo</th>
+                <th>medida</th>
+                <th>mm</th>
+                <th>pulgada</th>
+                <th>peso</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- Filas serán generadas por JavaScript -->
+        </tbody>
+    </table>
+    <script src="combinacion.js"></script>
+</body>
+
+</html>
