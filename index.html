@@ -1,81 +1,166 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>calculadora de transmicion</title>
-    <style>
-        table, th, td {
-            border: 1px solid black;
-            border-collapse: collapse;
-            padding: 8px;
-        }
-    </style>
+    <title>Calculadora BMX Pro | Telemetría</title>
+    <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-    <h2>Formulario de Datos de Bicicleta</h2>
 
-    <!-- Formulario de Entrada -->
-    <form id="formulario">
-        <label for="platoActual">Plato Actual:</label>
-        <input type="number" id="platoActual" required><br><br>
+<div class="dashboard-container">
+    <header class="header">
+        <h1>BMX Pro Telemetry</h1>
+        <p>Calculadora Avanzada de Transmisión y Desarrollo</p>
+    </header>
 
-        <label for="cogActual">Cog Actual:</label>
-        <input type="number" id="cogActual" required><br><br>
+    <div class="grid-layout">
+        
+        <!-- BLOQUE 1: CONTROLES -->
+        <aside class="card">
+            <h2>🛠️ Panel de Control</h2>
+            
+            <form id="formulario">
+                <div class="form-group">
+                    <label for="tipoRueda">1. Tipo de Rueda</label>
+                    <select id="tipoRueda" onchange="filtrarLlantas()">
+                        <option value="406" selected>Rueda Ancha (ISO 406 - Pro/Élite)</option>
+                        <option value="451">Rueda Delgada (ISO 451 - Expert/Junior)</option>
+                        <option value="cruiser">Cruiser (24")</option>
+                    </select>
+                </div>
 
-        <select id="ruedaSelect">
-            <!-- Opciones serán generadas por JavaScript -->
-        </select><br><br>
+                <div class="form-group">
+                    <label for="ruedaSelect">2. Llanta Trasera (Modelo exacto)</label>
+                    <select id="ruedaSelect">
+                        <!-- Generado por JS -->
+                    </select>
+                </div>
 
-        <label for="subir">Subir (true o false):</label>
-        <input type="checkbox" id="subir"><br><br>
+                <div class="input-row">
+                    <div class="form-group">
+                        <label for="platoActual">Plato</label>
+                        <input type="number" id="platoActual" value="44" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="cogActual">Piñón</label>
+                        <input type="number" id="cogActual" value="16" required>
+                    </div>
+                </div>
 
-        <label for="numeroDiente">Número de Dientes:</label>
-        <input type="number" id="numeroDiente" step="0.1" required><br><br>
+                <div class="form-group">
+                    <label for="mmBiela">Largo de Biela (mm)</label>
+                    <input type="number" id="mmBiela" value="175" required>
+                </div>
 
-        <button type="button" onclick="calcular()">Calcular</button>
-    </form>
+                <hr style="border-color: var(--card-border); margin: 1.5rem 0;">
 
-    <h3>Resultado:</h3>
-    <span id="equivale"></span>
-    <span id="numDientePensado"></span>
-    <span id="equivale"></span>
-    <h3>Combinaciones por plato</h3>
-    <table id="combinacionPorPlato">
-        <thead>
-            <tr>
-                <th>Como 16</th>
-                <th>aumenta</th>
-                <th>Plato</th>
-                <th>Cog o chicharra</th>
-            </tr>
-        </thead>
-        <tbody>
-            <!-- Filas serán generadas por JavaScript -->
-        </tbody>
-    </table>
+                <div class="form-group">
+                    <label>Exploración Opcional</label>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="subir" checked>
+                        <label for="subir" style="margin:0; display:inline;">Subir dientes (+)</label>
+                    </div>
+                    <label for="numeroDiente" style="margin-top:0.5rem;">Dientes a modificar:</label>
+                    <input type="number" id="numeroDiente" step="0.1" value="0.5">
+                </div>
 
-    <h3>Combinaciones por llanta</h3>
-    <table id="combinacionPorLlanta">
-        <thead>
-            <tr>
-                <th>Como 16</th>
-                <th>aumenta</th>
-                <th>maraca</th>
-                <th>modelo</th>
-                <th>medida</th>
-                <th>mm</th>
-                <th>pulgada</th>
-                <th>peso</th>
-            </tr>
-        </thead>
-        <tbody>
-            <!-- Filas serán generadas por JavaScript -->
-        </tbody>
-    </table>
-    <script src="combinacion.js"></script>
+                <button type="button" class="btn-primary" onclick="calcular()">CALCULAR TELEMETRÍA</button>
+            </form>
+        </aside>
+
+        <!-- ÁREA DE RESULTADOS -->
+        <main class="results-area">
+            
+            <!-- BLOQUE 2: TU MENTE -->
+            <section class="card base16-card">
+                <h2>🧠 Tu Indicador Personal (Base 16)</h2>
+                <div class="base16-value" id="displayBase16">--</div>
+                <p style="color: rgba(255,255,255,0.7); margin-top: 0.5rem;">Dureza percibida con piñón 16</p>
+            </section>
+
+            <!-- BLOQUE 3: TELEMETRÍA -->
+            <section class="card">
+                <h2>📊 Telemetría de Pista</h2>
+                <div class="telemetry-grid">
+                    <div class="metric-box">
+                        <div class="metric-title">Gear Inches</div>
+                        <div class="metric-value" id="displayGI">--</div>
+                        <div class="metric-unit">Pulgadas de desarrollo</div>
+                    </div>
+                    <div class="metric-box">
+                        <div class="metric-title">Rollout</div>
+                        <div class="metric-value" id="displayRollout">--</div>
+                        <div class="metric-unit">Metros por vuelta</div>
+                    </div>
+                    <div class="metric-box">
+                        <div class="metric-title">Gain Ratio</div>
+                        <div class="metric-value" id="displayGain">--</div>
+                        <div class="metric-unit">Palanca real</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- BLOQUE 4: ENTRENADOR INTELIGENTE -->
+            <section id="coachCard" class="card coach-card coach-status-verde">
+                <h2>🚦 El Entrenador Inteligente</h2>
+                <div class="coach-message" id="coachMessage">
+                    Esperando datos para análisis...
+                </div>
+                <div id="weightAlert" class="weight-alert verde">
+                    Estado de masa rotacional: --
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- TABLAS ORIGINALES -->
+    <div class="tables-section hidden" id="tablasSection">
+        <div class="card">
+            <h2>Combinaciones Equivalentes (Por Plato/Piñón)</h2>
+            <div class="table-wrapper">
+                <table id="combinacionPorPlato">
+                    <thead>
+                        <tr>
+                            <th>Como 16</th>
+                            <th>Diferencia</th>
+                            <th>Plato</th>
+                            <th>Piñón</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Combinaciones Equivalentes (Si Cambias Llanta Trasera)</h2>
+            <div class="table-wrapper">
+                <table id="combinacionPorLlanta">
+                    <thead>
+                        <tr>
+                            <th>Como 16</th>
+                            <th>Aumenta/Baja</th>
+                            <th>Marca</th>
+                            <th>Modelo</th>
+                            <th>Medida</th>
+                            <th>mm</th>
+                            <th>Pulgadas</th>
+                            <th>Peso (g)</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Base de datos de llantas -->
+<script src="ruedas.js"></script>
+<!-- Lógica de cálculo -->
+<script src="combinacion.js"></script>
+
 </body>
-
 </html>
